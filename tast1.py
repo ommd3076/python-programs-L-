@@ -1,18 +1,12 @@
-name = input("Enter full name: ")
-title = input("Enter job title: ")
-company = input("Enter company name: ")
-email = input("Enter email: ")
+name = input("Enter full name: ").strip().title()
+title = input("Enter job title: ").strip().capitalize()
+company = input("Enter company name: ").strip().title()
+email = input("Enter email: ").strip().lower()
 
-name.strip()
-name.title()
-title.strip()
-title.capitalize()
-company.strip()
-company.title()
-email.strip()
-email.lower()
-if "@" or ".com" or ".in" in email:
+if "@" in email and (".com" in email or ".in" in email):
     print("Email is valid")
+else:
+    print("Email is invalid")
 
 print("================================")
 print(f"Name: {name}")
