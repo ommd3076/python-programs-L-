@@ -11,9 +11,8 @@ reports = [
 region_map = {}
 
 for server_id, region in reports:
-    if region in region_map:
+    if region not in region_map:
         region_map[region] = []
-    
-region_map[region].append(server_id)
+    region_map[region].append(server_id)
 
 print(region_map)

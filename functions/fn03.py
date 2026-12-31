@@ -1,25 +1,23 @@
-price = int(input("Enter price: "))
-discount = int(input("Enter discount: "))
-mem = bool(input("Member Status: "))
+price = float(input("Enter price: "))
+discount = float(input("Enter discount: "))
+mem = input("Member Status (true/false): ").strip().lower() in ("true", "yes", "y", "1")
+
+
 def cal(price, discount, member):
     if price < 0:
         return "Invalid price"
 
-    elif discount < 0:
+    if discount < 0:
         return "Invalid discount"
 
-    elif discount > 50:
+    if discount > 50:
         return "Discount cannot exceed 50%"
-    
-    elif member == TRUE:
-        return "yes"
-        
-    final = (price * discount) / 100
-    fp = price - final
-    
-    if member == TRUE:
-        return (fp * 5) / 100
-    
-    
-x = cal(price, discount)
+
+    fp = price - (price * discount) / 100
+    if member:
+        fp -= (fp * 5) / 100
+    return fp
+
+
+x = cal(price, discount, mem)
 print("Final price: ", x)
